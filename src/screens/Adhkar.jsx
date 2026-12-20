@@ -7,7 +7,7 @@ import { useT } from '../lib/i18n.js'
 
 export default function Adhkar() {
   const { settings } = useSettings()
-  const { t } = useT()
+  const { t, num } = useT()
   const showTranslation = settings.display === 'full'
   const items = data.items
   const total = items.length
@@ -56,7 +56,7 @@ export default function Adhkar() {
     <div className="reader" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="reader-head">
         <span className="reader-title">{t('adhkar.title')}</span>
-        <span className="reader-pos" dir="ltr">{i + 1} / {total}</span>
+        <span className="reader-pos">{num(i + 1)} / {num(total)}</span>
       </header>
       <div className="reader-bar"><span style={{ width: `${((i + 1) / total) * 100}%` }} /></div>
 
@@ -70,7 +70,7 @@ export default function Adhkar() {
       </div>
 
       <div className="reader-foot">
-        <button className="nav-btn" onClick={prev} disabled={i === 0} aria-label="Previous">
+        <button className="nav-btn" onClick={prev} disabled={i === 0} aria-label={t('a11y.prev')}>
           <Chevron dir="left" />
         </button>
 
@@ -79,19 +79,19 @@ export default function Adhkar() {
           stroke={5}
           progress={count / cur.repeat}
           onTap={tap}
-          ariaLabel={done ? 'Next' : `Count, ${count} of ${cur.repeat}`}
+          ariaLabel={done ? t('a11y.next') : t('a11y.count', { x: t('tab.adhkar'), n: count, c: cur.repeat })}
           center={
             done ? (
               <span className="ring-done"><Check /></span>
             ) : (
               <span className="ring-num">
-                {count}<small>/{cur.repeat}</small>
+                {num(count)}<small>/{num(cur.repeat)}</small>
               </span>
             )
           }
         />
 
-        <button className="nav-btn" onClick={next} aria-label="Next">
+        <button className="nav-btn" onClick={next} aria-label={t('a11y.next')}>
           <Chevron dir="right" />
         </button>
       </div>

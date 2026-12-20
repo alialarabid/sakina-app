@@ -15,7 +15,7 @@ const CYCLE = 33
 const dayStoreKey = () => 'tasbih:' + todayKey()
 
 export default function Tasbih() {
-  const { t } = useT()
+  const { t, lang, num } = useT()
   const [phrase, setPhrase] = useState(PHRASES[0].key)
   const [byPhrase, setByPhrase] = useState(() => load(dayStoreKey(), {}))
 
@@ -34,21 +34,22 @@ export default function Tasbih() {
   }
   const reset = () => setByPhrase((b) => ({ ...b, [phrase]: 0 }))
   const active = PHRASES.find((p) => p.key === phrase)
+  const label = (p) => (lang === 'ar' ? p.ar : p.en)
 
   return (
     <div className="tasbih">
       <div className="phrase-ar ar">{active.ar}</div>
-      <div className="phrase-en">{active.en}</div>
+      <div className="phrase-en">{lang === 'en' && active.en}</div>
 
       <CounterRing
         size={244}
         stroke={7}
         progress={progress}
         onTap={tap}
-        ariaLabel={`Count ${active.en}, ${count}`}
+        ariaLabel={t('a11y.count', { x: label(active), n: inCycle, c: CYCLE })}
         center={
           <span className="tasbih-num">
-            {count}
+            {num(count)}
             <small>{cycles > 0 ? t('tasbih.cycles', { n: cycles, c: CYCLE }) : t('tasbih.ofCycle', { c: CYCLE })}</small>
           </span>
         }
@@ -57,17 +58,17 @@ export default function Tasbih() {
       <div className="tasbih-controls">
         {PHRASES.map((p) => (
           <button key={p.key} className={'chip' + (p.key === phrase ? ' on' : '')} onClick={() => setPhrase(p.key)}>
-            {p.en}
+            {label(p)}
           </button>
         ))}
       </div>
 
-      <button className="link-btn" onClick={reset} disabled={!count}>{t('tasbih.reset', { x: active.en })}</button>
+      <button className="link-btn" onClick={reset} disabled={!count}>{t('tasbih.reset', { x: label(active) })}</button>
       <div className="daily-total">{t('tasbih.today', { n: total })}</div>
 
       <div className="gratitude">
         <div className="label">{t('tasbih.shukr')}</div>
-        <p>{promptForToday()}</p>
+        <p>{promptForToday(lang)}</p>
       </div>
     </div>
   )

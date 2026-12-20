@@ -34,6 +34,12 @@ export const STRINGS = {
     'tasbih.ofCycle': 'of {c}', 'tasbih.cycles': '{n} × {c}', 'tasbih.shukr': 'Moment of shukr',
 
     'ref.hisn': 'Hisn al-Muslim',
+    'ref.source': 'Hisn al-Muslim (Fortress of the Muslim), compiled by Saʼid bin Ali al-Qahtani — data via hisnmuslim.com',
+    'app.name': 'Sakina · سكينة', 'share.via': 'via Sakina', 'share.copied': 'Copied', 'share.label': 'Share this duʼa',
+    'notif.test': 'Reminders are working, alhamdulillah. 🌙', 'notif.testTitle': 'Sakina',
+    'a11y.prev': 'Previous', 'a11y.next': 'Next', 'a11y.smaller': 'Smaller', 'a11y.larger': 'Larger', 'a11y.count': '{x}: {n} of {c}',
+    'm.UmmAlQura': 'Umm al-Qura (Makkah)', 'm.Dubai': 'Dubai / UAE', 'm.MuslimWorldLeague': 'Muslim World League', 'm.Egyptian': 'Egyptian', 'm.Karachi': 'Karachi',
+    'm.NorthAmerica': 'North America (ISNA)', 'm.Kuwait': 'Kuwait', 'm.Qatar': 'Qatar', 'm.Singapore': 'Singapore', 'm.Turkey': 'Turkey',
 
     'set.title': 'Settings',
     'set.theme': 'Theme', 'set.themeSub': 'Follows your device by default',
@@ -76,18 +82,24 @@ export const STRINGS = {
     'p.fajr': 'الفجر', 'p.sunrise': 'الشروق', 'p.dhuhr': 'الظهر', 'p.asr': 'العصر', 'p.maghrib': 'المغرب', 'p.isha': 'العشاء',
 
     'adhkar.title': 'الصباح والمساء',
-    'adhkar.tapDone': 'انقر عند الانتهاء', 'adhkar.tapN': 'كرّر {n} مرات', 'adhkar.tapNext': 'انقر الدائرة أو ← للتالي',
+    'adhkar.tapDone': 'انقر عند الانتهاء', 'adhkar.tapN': 'كرّر {n} مرات', 'adhkar.tapN.other': 'كرّر {n} مرة', 'adhkar.tapNext': 'انقر الدائرة أو ← للتالي',
     'adhkar.accept': 'تقبّل الله منك.', 'adhkar.done': 'أتممتَ أذكار الصباح والمساء.',
     'adhkar.again': 'ابدأ من جديد',
 
     'duas.title': 'الأدعية', 'duas.subtitle': 'أدعية لأوقات اليوم.',
-    'duas.count': '{n} دعاء', 'duas.countP': '{n} أدعية',
+    'duas.count': 'دعاء واحد', 'duas.countP': '{n} أدعية', 'duas.countP.two': 'دعاءان', 'duas.countP.many': '{n} دعاءً',
 
     'tasbih.title': 'التسبيح', 'tasbih.subtitle': 'انقر لتعدّ ذِكرك.',
     'tasbih.reset': 'تصفير {x}', 'tasbih.today': 'اليوم، مجموع الأذكار: {n}',
     'tasbih.ofCycle': 'من {c}', 'tasbih.cycles': '{n} × {c}', 'tasbih.shukr': 'لحظة شُكر',
 
     'ref.hisn': 'حصن المسلم',
+    'ref.source': '«حصن المسلم» لسعيد بن علي القحطاني — عبر hisnmuslim.com',
+    'app.name': 'سكينة', 'share.via': 'عبر تطبيق سكينة', 'share.copied': 'تم النسخ', 'share.label': 'مشاركة',
+    'notif.test': 'التنبيهات تعمل، والحمد لله. 🌙', 'notif.testTitle': 'سكينة',
+    'a11y.prev': 'السابق', 'a11y.next': 'التالي', 'a11y.smaller': 'تصغير', 'a11y.larger': 'تكبير', 'a11y.count': '{x}: {n} من {c}',
+    'm.UmmAlQura': 'أم القرى (مكة)', 'm.Dubai': 'دبي / الإمارات', 'm.MuslimWorldLeague': 'رابطة العالم الإسلامي', 'm.Egyptian': 'الهيئة المصرية', 'm.Karachi': 'كراتشي',
+    'm.NorthAmerica': 'أمريكا الشمالية (ISNA)', 'm.Kuwait': 'الكويت', 'm.Qatar': 'قطر', 'm.Singapore': 'سنغافورة', 'm.Turkey': 'تركيا',
 
     'set.title': 'الإعدادات',
     'set.theme': 'المظهر', 'set.themeSub': 'يتبع جهازك تلقائيًا',
@@ -113,14 +125,19 @@ export const STRINGS = {
   },
 }
 
+export const arDigits = (s) => String(s).replace(/\d/g, (c) => '٠١٢٣٤٥٦٧٨٩'[c])
+
 export function useT() {
   const { settings } = useSettings()
   const lang = settings.uiLang === 'ar' ? 'ar' : 'en'
   const dict = STRINGS[lang]
+  const num = (v) => (lang === 'ar' ? arDigits(v) : v)
   const t = (key, vars) => {
-    let s = dict[key] ?? STRINGS.en[key] ?? key
-    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v)
+    // Arabic has several plural forms: 'key.two', 'key.many'… win when present.
+    const plural = vars?.n != null && dict[`${key}.${new Intl.PluralRules(lang).select(vars.n)}`]
+    let s = plural || (dict[key] ?? STRINGS.en[key] ?? key)
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, num(v))
     return s
   }
-  return { t, lang }
+  return { t, lang, num }
 }

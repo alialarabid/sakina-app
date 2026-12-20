@@ -21,15 +21,15 @@ const DHIKR_ID = 900
 
 // Fire a sample notification ~4s out so the user can confirm reminders work
 // without waiting for a prayer time. Returns true if scheduled.
-export async function sendTest() {
+export async function sendTest(lang) {
   if (!isNative()) return false
   try {
     if (!(await ensurePermission())) return false
     await LocalNotifications.schedule({
       notifications: [{
         id: 950,
-        title: 'Sakina',
-        body: 'Reminders are working, alhamdulillah. 🌙',
+        title: tr(lang, 'notif.testTitle'),
+        body: tr(lang, 'notif.test'),
         smallIcon: SMALL_ICON,
         schedule: { at: new Date(Date.now() + 4000) },
       }],

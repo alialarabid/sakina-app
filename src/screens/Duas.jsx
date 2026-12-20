@@ -28,7 +28,7 @@ export default function Duas() {
           <DhikrCard key={item.id} item={item} showTranslation={showTranslation} />
         ))}
 
-        <p className="app-foot">{data.source}</p>
+        <p className="app-foot">{t('ref.source')}</p>
       </>
     )
   }
@@ -50,7 +50,7 @@ export default function Duas() {
         ))}
       </div>
 
-      <p className="app-foot">{data.source}</p>
+      <p className="app-foot">{t('ref.source')}</p>
     </>
   )
 }

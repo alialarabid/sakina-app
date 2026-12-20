@@ -8,6 +8,8 @@ const SettingsContext = createContext(null)
 function loadSettings() {
   const saved = load('settings', {})
   if (!saved.v && saved.calcMethod === 'UmmAlQura') delete saved.calcMethod
+  // v3: the Arabic interface hides the English translation unless turned on.
+  if (!(saved.v >= 3) && saved.uiLang === 'ar') saved.display = 'arabic'
   return { ...DEFAULTS, ...saved, v: DEFAULTS.v }
 }
 
@@ -20,7 +22,7 @@ const DEFAULTS = {
   // Prayer times
   coords: null,      // { lat, lng } once the user shares location
   calcMethod: 'auto', // or a CALC_METHODS key
-  v: 2,
+  v: 3,
   madhhab: 'shafi',  // 'shafi' | 'hanafi' (Asr calculation)
   // Reminders (fire only in the installed native app)
   remindPrayers: false,

@@ -67,7 +67,7 @@ export default function Home({ go }) {
       </button>
 
       <p className="app-foot">
-        Sakina · سكينة<br />{t('home.foot')}
+        {t('app.name')}<br />{t('home.foot')}
       </p>
     </>
   )

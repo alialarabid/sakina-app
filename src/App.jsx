@@ -92,7 +92,7 @@ export default function App() {
         <Active go={go} />
       </main>
 
-      <nav className="tabbar" aria-label="Sections">
+      <nav className="tabbar" aria-label={t('app.name')}>
         {TABS.map((item) => {
           const Icon = item.icon
           const active = item.id === tab

@@ -44,6 +44,9 @@
 /* RTL: flip directional arrows for the Arabic interface */
 [dir='rtl'] .primary-card svg,
 [dir='rtl'] .back svg { transform: scaleX(-1); }
+[dir='rtl'] .nav-btn svg { rotate: 180deg; }
+/* Letter-spacing pulls joined Arabic letters apart. */
+[dir='rtl'] * { letter-spacing: 0 !important; }
 
 /* ============================ Home ============================ */
 .hero {

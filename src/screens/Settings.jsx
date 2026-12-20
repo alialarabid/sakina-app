@@ -6,7 +6,7 @@ import { isNative, sendTest, askExact, ensurePermission } from '../lib/notificat
 
 export default function Settings() {
   const { settings, update } = useSettings()
-  const { t } = useT()
+  const { t, lang, num } = useT()
   const [locStatus, setLocStatus] = useState('idle')
   const [tested, setTested] = useState(false)
 
@@ -27,7 +27,7 @@ export default function Settings() {
   }
 
   const fireTest = async () => {
-    await sendTest()
+    await sendTest(lang)
     setTested(true)
     setTimeout(() => setTested(false), 2500)
   }
@@ -46,8 +46,8 @@ export default function Settings() {
           <div className="s-sub">{t('set.languageSub')}</div>
         </div>
         <div className="segment">
-          <button className={settings.uiLang !== 'ar' ? 'on' : ''} onClick={() => update({ uiLang: 'en' })}>{t('lang.en')}</button>
-          <button className={settings.uiLang === 'ar' ? 'on' : ''} onClick={() => update({ uiLang: 'ar' })}>{t('lang.ar')}</button>
+          <button className={settings.uiLang !== 'ar' ? 'on' : ''} onClick={() => update({ uiLang: 'en', display: 'full' })}>{t('lang.en')}</button>
+          <button className={settings.uiLang === 'ar' ? 'on' : ''} onClick={() => update({ uiLang: 'ar', display: 'arabic' })}>{t('lang.ar')}</button>
         </div>
       </div>
 
@@ -79,11 +79,11 @@ export default function Settings() {
       <div className="setting">
         <div>
           <div className="s-label">{t('set.size')}</div>
-          <div className="s-sub">{Math.round(settings.fontScale * 100)}%</div>
+          <div className="s-sub">{num(Math.round(settings.fontScale * 100))}%</div>
         </div>
         <div className="segment">
-          <button onClick={() => update({ fontScale: clampScale(settings.fontScale - 0.1) })} aria-label="Smaller">A−</button>
-          <button onClick={() => update({ fontScale: clampScale(settings.fontScale + 0.1) })} aria-label="Larger">A+</button>
+          <button onClick={() => update({ fontScale: clampScale(settings.fontScale - 0.1) })} aria-label={t('a11y.smaller')} dir="ltr">A−</button>
+          <button onClick={() => update({ fontScale: clampScale(settings.fontScale + 0.1) })} aria-label={t('a11y.larger')} dir="ltr">A+</button>
         </div>
       </div>
 
@@ -110,9 +110,9 @@ export default function Settings() {
           <div className="s-sub">{t('set.calcSub')}</div>
         </div>
         <select className="select" value={settings.calcMethod} onChange={(e) => update({ calcMethod: e.target.value })}>
-          <option value="auto">{t('calc.auto')} · {CALC_METHODS[autoMethod()]}</option>
-          {Object.entries(CALC_METHODS).map(([k, label]) => (
-            <option key={k} value={k}>{label}</option>
+          <option value="auto">{t('calc.auto')} · {t('m.' + autoMethod())}</option>
+          {CALC_METHODS.map((k) => (
+            <option key={k} value={k}>{t('m.' + k)}</option>
           ))}
         </select>
       </div>
@@ -166,9 +166,9 @@ export default function Settings() {
       <div className="note" style={{ marginTop: 12 }}>{t('set.aboutText')}</div>
 
       <p className="app-foot">
-        <a href="/privacy.html" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>{t('set.privacy')}</a>
+        <a href={lang === 'ar' ? '/privacy-ar.html' : '/privacy.html'} target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>{t('set.privacy')}</a>
         <br /><br />
-        Sakina · سكينة<br />
+        {t('app.name')}<br />
         {t('set.madeAs')}
       </p>
     </>
