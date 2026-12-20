@@ -31,6 +31,8 @@ export function autoMethod(zone = Intl.DateTimeFormat().resolvedOptions().timeZo
 function paramsFor(method, madhhab) {
   const fn = CalculationMethod[method] || CalculationMethod[autoMethod()]
   const p = fn()
+  // adhan adds 3 min to the UAE Asr; published UAE timetables sit 0-1 min from the plain calculation.
+  if (p.method === 'Dubai') p.methodAdjustments.asr = 0
   p.madhab = madhhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi
   return p
 }
