@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSettings } from '../lib/settings.jsx'
 import { useT } from '../lib/i18n.js'
-import { CALC_METHODS, locate } from '../lib/prayer.js'
+import { CALC_METHODS, autoMethod, locate } from '../lib/prayer.js'
 import { isNative, sendTest, askExact, ensurePermission } from '../lib/notifications.js'
 
 export default function Settings() {
@@ -110,6 +110,7 @@ export default function Settings() {
           <div className="s-sub">{t('set.calcSub')}</div>
         </div>
         <select className="select" value={settings.calcMethod} onChange={(e) => update({ calcMethod: e.target.value })}>
+          <option value="auto">{t('calc.auto')} · {CALC_METHODS[autoMethod()]}</option>
           {Object.entries(CALC_METHODS).map(([k, label]) => (
             <option key={k} value={k}>{label}</option>
           ))}

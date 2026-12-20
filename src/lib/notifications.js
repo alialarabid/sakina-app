@@ -67,7 +67,14 @@ export async function askExact() {
 }
 
 // Cancel everything we previously scheduled, then (re)schedule from settings.
-export async function reschedule(settings) {
+// Runs one at a time, so an older call can't overwrite newer times.
+let queue = Promise.resolve()
+export function reschedule(settings) {
+  queue = queue.then(() => doReschedule(settings))
+  return queue
+}
+
+async function doReschedule(settings) {
   if (!isNative()) return
   try {
     const pending = await LocalNotifications.getPending()

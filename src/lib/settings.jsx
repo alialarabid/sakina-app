@@ -3,6 +3,14 @@ import { load, save } from './storage.js'
 
 const SettingsContext = createContext(null)
 
+// Before v2 the default was Umm al-Qura and it got saved for everyone, so a
+// saved 'UmmAlQura' is almost always the old default, not a choice. Move it to auto once.
+function loadSettings() {
+  const saved = load('settings', {})
+  if (!saved.v && saved.calcMethod === 'UmmAlQura') delete saved.calcMethod
+  return { ...DEFAULTS, ...saved, v: DEFAULTS.v }
+}
+
 // display: 'arabic' (Arabic only) | 'translit' (+ transliteration) | 'full' (+ translation)
 const DEFAULTS = {
   theme: 'system',   // 'light' | 'dark' | 'system'
@@ -11,7 +19,8 @@ const DEFAULTS = {
   fontScale: 1,      // 0.9 – 1.4, multiplies Arabic size
   // Prayer times
   coords: null,      // { lat, lng } once the user shares location
-  calcMethod: 'UmmAlQura',
+  calcMethod: 'auto', // or a CALC_METHODS key
+  v: 2,
   madhhab: 'shafi',  // 'shafi' | 'hanafi' (Asr calculation)
   // Reminders (fire only in the installed native app)
   remindPrayers: false,
@@ -26,7 +35,7 @@ function resolveTheme(theme) {
 }
 
 export function SettingsProvider({ children }) {
-  const [settings, setSettings] = useState(() => ({ ...DEFAULTS, ...load('settings', {}) }))
+  const [settings, setSettings] = useState(loadSettings)
 
   // Persist + apply theme to the document element.
   useEffect(() => {

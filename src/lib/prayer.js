@@ -16,8 +16,28 @@ export const CALC_METHODS = {
   Turkey: 'Turkey',
 }
 
+// 'auto' picks the method used where the phone is, from its time zone (offline).
+// Umm al-Qura sets Isha at a fixed 90 min after Maghrib, so it is only right
+// around Saudi Arabia: in Dubai it runs 7-10 min late.
+// ponytail: countries without their own entry get Muslim World League; add a zone when one is off.
+const ZONE_METHODS = {
+  UmmAlQura: ['Asia/Riyadh', 'Asia/Bahrain', 'Asia/Aden'],
+  Dubai: ['Asia/Dubai'],
+  Kuwait: ['Asia/Kuwait'],
+  Qatar: ['Asia/Qatar'],
+  Egyptian: ['Africa/Cairo'],
+  Karachi: ['Asia/Karachi', 'Asia/Kolkata', 'Asia/Calcutta', 'Asia/Dhaka'],
+  Singapore: ['Asia/Singapore', 'Asia/Kuala_Lumpur'],
+  Turkey: ['Europe/Istanbul'],
+  NorthAmerica: ['America/New_York', 'America/Detroit', 'America/Chicago', 'America/Denver', 'America/Phoenix',
+    'America/Los_Angeles', 'America/Toronto', 'America/Winnipeg', 'America/Edmonton', 'America/Vancouver', 'America/Halifax'],
+}
+export function autoMethod(zone = Intl.DateTimeFormat().resolvedOptions().timeZone) {
+  return Object.keys(ZONE_METHODS).find((m) => ZONE_METHODS[m].includes(zone)) || 'MuslimWorldLeague'
+}
+
 function paramsFor(method, madhhab) {
-  const fn = CalculationMethod[method] || CalculationMethod.UmmAlQura
+  const fn = CalculationMethod[method] || CalculationMethod[autoMethod()]
   const p = fn()
   p.madhab = madhhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi
   return p
@@ -114,4 +134,23 @@ export async function locate() {
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
     )
   })
+}
+
+// New position if the user has moved to another area since `old`, else null.
+// Never shows a permission prompt: only runs when location is already allowed.
+export async function movedFrom(old) {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const perm = await Geolocation.checkPermissions()
+      if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') return null
+    } else if ((await navigator.permissions.query({ name: 'geolocation' })).state !== 'granted') {
+      return null
+    }
+    const pos = await locate()
+    // 0.05 degrees is about 5 km, which shifts prayer times by only ~12 seconds.
+    const moved = Math.abs(pos.lat - old.lat) > 0.05 || Math.abs(pos.lng - old.lng) > 0.05
+    return moved ? pos : null
+  } catch {
+    return null // no fix right now: keep the saved place
+  }
 }
