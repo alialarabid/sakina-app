@@ -8,6 +8,7 @@ import { daypart } from './lib/time.js'
 import { useSettings } from './lib/settings.jsx'
 import { useT } from './lib/i18n.js'
 import { reschedule, isNative } from './lib/notifications.js'
+import { movedFrom } from './lib/prayer.js'
 import { App as CapApp } from '@capacitor/app'
 import './App.css'
 
@@ -26,7 +27,7 @@ function initialTab() {
 
 export default function App() {
   const [tab, setTab] = useState(initialTab)
-  const { settings } = useSettings()
+  const { settings, update } = useSettings()
   const { t } = useT()
   const Active = TABS.find((x) => x.id === tab).Screen
 
@@ -67,6 +68,19 @@ export default function App() {
       }),
     ]
     return () => subs.forEach((p) => p.then((h) => h.remove()))
+  }, [])
+
+  // Follow the user to a new city: recheck location on open and on return.
+  // (On the web, Capacitor fires 'resume' when the browser tab is shown again.)
+  useEffect(() => {
+    const follow = async () => {
+      const old = settingsRef.current.coords
+      const coords = old && (await movedFrom(old))
+      if (coords) update({ coords })
+    }
+    follow()
+    const sub = CapApp.addListener('resume', follow)
+    return () => { sub.then((h) => h.remove()) }
   }, [])
 
   // Let any screen request a tab change (e.g. Home quick links).
