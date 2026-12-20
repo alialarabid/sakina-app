@@ -26,6 +26,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Sakina uses your location only on this phone to work out prayer times for where you are.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Sakina uses your location only on this phone to work out prayer times for where you are.</string>
 	<key>UIApplicationSceneManifest</key>

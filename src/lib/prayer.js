@@ -2,19 +2,11 @@ import { Capacitor } from '@capacitor/core'
 import { Geolocation } from '@capacitor/geolocation'
 import { Coordinates, CalculationMethod, PrayerTimes, Madhab, Prayer } from 'adhan'
 
-// Calculation methods we expose (label shown in Settings).
-export const CALC_METHODS = {
-  UmmAlQura: 'Umm al-Qura (Makkah)',
-  Dubai: 'Dubai / UAE',
-  MuslimWorldLeague: 'Muslim World League',
-  Egyptian: 'Egyptian',
-  Karachi: 'Karachi',
-  NorthAmerica: 'North America (ISNA)',
-  Kuwait: 'Kuwait',
-  Qatar: 'Qatar',
-  Singapore: 'Singapore',
-  Turkey: 'Turkey',
-}
+// Calculation methods we expose (labels are 'm.<key>' in i18n.js).
+export const CALC_METHODS = [
+  'UmmAlQura', 'Dubai', 'MuslimWorldLeague', 'Egyptian', 'Karachi',
+  'NorthAmerica', 'Kuwait', 'Qatar', 'Singapore', 'Turkey',
+]
 
 // 'auto' picks the method used where the phone is, from its time zone (offline).
 // Umm al-Qura sets Isha at a fixed 90 min after Maghrib, so it is only right

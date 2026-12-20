@@ -18,9 +18,27 @@ export const GRATITUDE_PROMPTS = [
   'Recall the last time you felt truly at peace. Be grateful that you can feel it.',
 ]
 
+const GRATITUDE_PROMPTS_AR = [
+  'اذكر شيئًا واحدًا استيقظتَ عليه اليوم ولم يكن عليك أن تكسبه.',
+  'تذكّر شدّةً مرّت بهدوء، واحمد الله على اليُسر الذي تلاها.',
+  'فكّر في شخصٍ وجوده رحمة في حياتك.',
+  'انتبه لأنفاسك لحظة، فهي نعمة تتجدّد آلاف المرات كل يوم.',
+  'ما الشيء الصغير الذي سار على ما يُرام اليوم؟ توقّف واشكر الله عليه.',
+  'تذكّر بابًا أُغلق، والباب الأفضل الذي فُتح بعده.',
+  'تأمّل الطعام الذي أكلته اليوم، والأيدي التي لم ترها وأوصلته إليك.',
+  'تذكّر همًّا من العام الماضي لم يعد يشغلك.',
+  'انظر حولك، واذكر ثلاث نعم تغفل عنها عادةً.',
+  'فكّر في مهارة أو قوة وُهبت لك ولم تخترها.',
+  'تذكّر معروفًا أُسدي إليك دون أن تطلبه.',
+  'تأمّل صحّتك اليوم، وأعضاء جسدك التي خدمتك في صمت.',
+  'ما الشيء الذي تملكه ويدعو غيرك الليلة أن يُرزقه؟',
+  'تذكّر آخر مرة شعرتَ فيها بسكينة حقيقية، واشكر الله على هذا الشعور.',
+]
+
 // Stable index for a given day so the prompt is consistent through the day.
-export function promptForToday() {
+export function promptForToday(lang = 'en') {
   const d = new Date()
   const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000)
-  return GRATITUDE_PROMPTS[dayOfYear % GRATITUDE_PROMPTS.length]
+  const prompts = lang === 'ar' ? GRATITUDE_PROMPTS_AR : GRATITUDE_PROMPTS
+  return prompts[dayOfYear % prompts.length]
 }
