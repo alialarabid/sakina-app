@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_prayer_label">مواقيت الصلاة</string>
+    <string name="widget_prayer_desc">الصلاة القادمة ومواقيت اليوم.</string>
+    <string name="widget_tasbih_label">التسبيح</string>
+    <string name="widget_tasbih_desc">اضغط لعدّ الذكر.</string>
+    <string name="widget_open_app">افتح سكينة لعرض المواقيت.</string>
+    <string name="widget_tasbih_empty">افتح سكينة ثم التسبيح.</string>
+</resources>
