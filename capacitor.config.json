@@ -5,6 +5,12 @@
   "plugins": {
     "LocalNotifications": {
       "iconColor": "#0e6b54"
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": ""
     }
   }
 }

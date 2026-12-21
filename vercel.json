@@ -1,0 +1,6 @@
+{
+  "buildCommand": "vite build && cp -r updates dist/updates",
+  "headers": [
+    { "source": "/updates/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

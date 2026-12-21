@@ -10,6 +10,7 @@ import { useT } from './lib/i18n.js'
 import { reschedule, isNative } from './lib/notifications.js'
 import { movedFrom } from './lib/prayer.js'
 import { syncPrayer, refreshTasbih } from './lib/widgets.js'
+import { checkForUpdate } from './lib/liveUpdate.js'
 import { App as CapApp } from '@capacitor/app'
 import './App.css'
 
@@ -55,6 +56,7 @@ export default function App() {
 
   // Home screen widgets: fresh prayer times and labels whenever they could change.
   useEffect(() => { syncPrayer(settings) }, [settings.coords, settings.calcMethod, settings.madhhab, settings.uiLang])
+  useEffect(() => { checkForUpdate() }, [])
   useEffect(() => { refreshTasbih(settings) }, [settings.uiLang])
 
   // Android app: refresh the 7-day reminder window each time the app comes
@@ -66,7 +68,7 @@ export default function App() {
   useEffect(() => {
     if (!isNative()) return
     const subs = [
-      CapApp.addListener('resume', () => { reschedule(settingsRef.current); syncPrayer(settingsRef.current) }),
+      CapApp.addListener('resume', () => { reschedule(settingsRef.current); syncPrayer(settingsRef.current); checkForUpdate() }),
       CapApp.addListener('backButton', () => {
         if (tabRef.current !== 'home') setTab('home')
         else CapApp.exitApp()
