@@ -4,4 +4,10 @@
     <string name="title_activity_main">Sakina</string>
     <string name="package_name">com.alialarabid.sakina</string>
     <string name="custom_url_scheme">com.alialarabid.sakina</string>
+    <string name="widget_prayer_label">Prayer times</string>
+    <string name="widget_prayer_desc">The next prayer and today\'s times.</string>
+    <string name="widget_tasbih_label">Tasbih</string>
+    <string name="widget_tasbih_desc">Tap to count your dhikr.</string>
+    <string name="widget_open_app">Open Sakina to see prayer times.</string>
+    <string name="widget_tasbih_empty">Open Sakina, then Tasbih.</string>
 </resources>

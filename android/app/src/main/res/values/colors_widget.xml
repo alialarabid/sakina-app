@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sakina_accent">#0E6B54</color>
+    <color name="sakina_track">#2E0E6B54</color>
+    <color name="sakina_surface">#FDFAF3</color>
+    <color name="sakina_ink">#2A241C</color>
+    <color name="sakina_muted">#8A8275</color>
+</resources>

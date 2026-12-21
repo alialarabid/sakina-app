@@ -3,23 +3,44 @@ import { load, save, todayKey } from '../lib/storage.js'
 import { promptForToday } from '../data/gratitude.js'
 import CounterRing from '../components/CounterRing.jsx'
 import { useT } from '../lib/i18n.js'
+import { useSettings } from '../lib/settings.jsx'
+import { readWidget, syncTasbih } from '../lib/widgets.js'
+import { PHRASES } from '../data/tasbih.js'
+import { App as CapApp } from '@capacitor/app'
 
-const PHRASES = [
-  { key: 'subhanallah', ar: 'سُبْحَانَ اللَّه', en: 'SubhanAllah' },
-  { key: 'alhamdulillah', ar: 'الْحَمْدُ لِلَّه', en: 'Alhamdulillah' },
-  { key: 'allahuakbar', ar: 'اللَّهُ أَكْبَر', en: 'Allahu Akbar' },
-  { key: 'astaghfirullah', ar: 'أَسْتَغْفِرُ اللَّه', en: 'Astaghfirullah' },
-  { key: 'tahleel', ar: 'لَا إِلَٰهَ إِلَّا اللَّه', en: 'La ilaha illAllah' },
-]
 const CYCLE = 33
 const dayStoreKey = () => 'tasbih:' + todayKey()
 
 export default function Tasbih() {
   const { t, lang, num } = useT()
-  const [phrase, setPhrase] = useState(PHRASES[0].key)
+  const { settings } = useSettings()
+  const [phrase, setPhrase] = useState(() => load('tasbih:phrase', PHRASES[0].key))
   const [byPhrase, setByPhrase] = useState(() => load(dayStoreKey(), {}))
 
-  useEffect(() => { save(dayStoreKey(), byPhrase) }, [byPhrase])
+  // Every change goes to the app's storage and to the home screen widget.
+  const commit = (counts, p = phrase) => {
+    setByPhrase(counts)
+    setPhrase(p)
+    save(dayStoreKey(), counts)
+    save('tasbih:phrase', p)
+    const a = PHRASES.find((x) => x.key === p)
+    syncTasbih(settings, { day: todayKey(), phrase: p, counts, ar: a.ar, en: a.en })
+  }
+
+  // Take in what was counted on the widget while the app was closed.
+  useEffect(() => {
+    const pull = async () => {
+      const w = await readWidget('tasbih')
+      if (!w || w.day !== todayKey() || !PHRASES.some((x) => x.key === w.phrase)) return
+      setByPhrase(w.counts)
+      setPhrase(w.phrase)
+      save(dayStoreKey(), w.counts)
+      save('tasbih:phrase', w.phrase)
+    }
+    pull()
+    const sub = CapApp.addListener('resume', pull)
+    return () => { sub.then((h) => h.remove()) }
+  }, [])
 
   const count = byPhrase[phrase] || 0
   const total = Object.values(byPhrase).reduce((a, b) => a + b, 0)
@@ -30,9 +51,9 @@ export default function Tasbih() {
   const tap = () => {
     const nextCount = count + 1
     if (nextCount % CYCLE === 0 && navigator.vibrate) navigator.vibrate([12, 40, 12])
-    setByPhrase((b) => ({ ...b, [phrase]: (b[phrase] || 0) + 1 }))
+    commit({ ...byPhrase, [phrase]: nextCount })
   }
-  const reset = () => setByPhrase((b) => ({ ...b, [phrase]: 0 }))
+  const reset = () => commit({ ...byPhrase, [phrase]: 0 })
   const active = PHRASES.find((p) => p.key === phrase)
   const label = (p) => (lang === 'ar' ? p.ar : p.en)
 
@@ -57,7 +78,7 @@ export default function Tasbih() {
 
       <div className="tasbih-controls">
         {PHRASES.map((p) => (
-          <button key={p.key} className={'chip' + (p.key === phrase ? ' on' : '')} onClick={() => setPhrase(p.key)}>
+          <button key={p.key} className={'chip' + (p.key === phrase ? ' on' : '')} onClick={() => commit(byPhrase, p.key)}>
             {label(p)}
           </button>
         ))}

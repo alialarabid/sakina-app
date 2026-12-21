@@ -73,3 +73,13 @@ structured to wrap into native (e.g. Capacitor) rather than be rewritten.
 
 Code: MIT (suggested). The religious text is the freely-distributed
 Hisn al-Muslim compilation — please preserve the attribution.
+
+## Live updates (web code only)
+
+From store version 1.4, phones can get new web code (anything in `src/`) without a store release.
+
+1. Change the code and test it.
+2. Run `node scripts/live-update.mjs`. It builds, zips `dist/` into `updates/` and writes `updates/<store version>.json`.
+3. Merge to main. Vercel serves `updates/` on the Sakina site. Phones download it the next time the app opens and switch when it is closed or sent to the background.
+
+Rules: native changes (new plugins, widgets, permissions) still need a store release. Never publish a live update for a store version that is still in review. A broken bundle rolls back by itself if the app fails to start.
