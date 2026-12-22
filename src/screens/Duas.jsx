@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import data from '../data/duas.json'
+import khatm from '../data/khatm.json' // not in Hisn al-Muslim: each item carries its own source
 import DhikrCard from '../components/DhikrCard.jsx'
 import { useSettings } from '../lib/settings.jsx'
 import { useT } from '../lib/i18n.js'
+
+const [istikhara, ...rest] = data.categories
+const categories = [istikhara, khatm, ...rest]
 
 export default function Duas() {
   const { settings } = useSettings()
@@ -10,7 +14,7 @@ export default function Duas() {
   const showTranslation = settings.display === 'full'
   const [openId, setOpenId] = useState(null)
 
-  const category = data.categories.find((c) => c.id === openId)
+  const category = categories.find((c) => c.id === openId)
   const countLabel = (n) => t(n > 1 ? 'duas.countP' : 'duas.count', { n })
 
   if (category) {
@@ -28,7 +32,7 @@ export default function Duas() {
           <DhikrCard key={item.id} item={item} showTranslation={showTranslation} />
         ))}
 
-        <p className="app-foot">{t('ref.source')}</p>
+        {category !== khatm && <p className="app-foot">{t('ref.source')}</p>}
       </>
     )
   }
@@ -41,7 +45,7 @@ export default function Duas() {
       </header>
 
       <div className="cat-grid">
-        {data.categories.map((c) => (
+        {categories.map((c) => (
           <button key={c.id} className="cat" onClick={() => setOpenId(c.id)}>
             <div className="cat-ar">{c.titleAr}</div>
             {lang === 'en' && <div className="cat-en">{c.title}</div>}
