@@ -9,7 +9,7 @@ export const STRINGS = {
     'greeting.dawn': 'A blessed dawn', 'greeting.day': 'A peaceful day', 'greeting.dusk': 'A gentle evening', 'greeting.night': 'A restful night',
     'home.peace': 'Peace be upon you',
     'home.morning': 'Morning remembrance', 'home.evening': 'Evening remembrance',
-    'home.adhkarSub': 'Adhkar as-Sabah wal-Masa · {n} duʼas',
+    'home.adhkarSub': '{n} remembrances',
     'home.featured': 'Remembrance of the day',
     'home.foot': 'Made as a sadaqah jariyah.',
 
@@ -21,9 +21,10 @@ export const STRINGS = {
     'notif.prayer': 'It’s time for {p}.', 'notif.dhikrTitle': 'A moment of remembrance', 'notif.dhikrBody': 'Take a minute for dhikr and a breath of gratitude.',
     'p.fajr': 'Fajr', 'p.sunrise': 'Sunrise', 'p.dhuhr': 'Dhuhr', 'p.asr': 'Asr', 'p.maghrib': 'Maghrib', 'p.isha': 'Isha',
 
-    'adhkar.title': 'Morning & Evening',
+    'adhkar.choose': 'Choose morning or evening.', 'adhkar.other': 'Back to adhkar',
+    'adhkar.enMorning': 'The English shows the morning wording. The Arabic above is the evening one.',
     'adhkar.tapDone': 'Tap when done', 'adhkar.tapN': 'Tap {n}×', 'adhkar.tapNext': 'Tap the ring or → for the next',
-    'adhkar.accept': 'May Allah accept it from you.', 'adhkar.done': 'You’ve completed the morning & evening remembrance.',
+    'adhkar.accept': 'May Allah accept it from you.', 'adhkar.done.morning': 'You’ve completed the morning remembrance.', 'adhkar.done.evening': 'You’ve completed the evening remembrance.',
     'adhkar.again': 'Begin again',
 
     'duas.title': 'Duʼa', 'duas.subtitle': 'Supplications for the moments of the day.',
@@ -69,7 +70,7 @@ export const STRINGS = {
     'greeting.dawn': 'فجرٌ مبارك', 'greeting.day': 'يومٌ مبارك', 'greeting.dusk': 'مساءٌ طيّب', 'greeting.night': 'ليلةٌ هانئة',
     'home.peace': 'ورحمة الله وبركاته',
     'home.morning': 'أذكار الصباح', 'home.evening': 'أذكار المساء',
-    'home.adhkarSub': 'أذكار الصباح والمساء · {n} ذكرًا',
+    'home.adhkarSub': '{n} ذكرًا',
     'home.featured': 'ذِكر اليوم',
     'home.foot': 'صُنع صدقةً جارية.',
 
@@ -81,9 +82,10 @@ export const STRINGS = {
     'notif.prayer': 'حان الآن وقت صلاة {p}.', 'notif.dhikrTitle': 'لحظة ذِكر', 'notif.dhikrBody': 'خذ دقيقة للذِّكر ونَفَسًا من الامتنان.',
     'p.fajr': 'الفجر', 'p.sunrise': 'الشروق', 'p.dhuhr': 'الظهر', 'p.asr': 'العصر', 'p.maghrib': 'المغرب', 'p.isha': 'العشاء',
 
-    'adhkar.title': 'الصباح والمساء',
+    'adhkar.choose': 'اختر الصباح أو المساء.', 'adhkar.other': 'العودة إلى الأذكار',
+    'adhkar.enMorning': 'الترجمة الإنجليزية بصيغة الصباح، والنص العربي أعلاه بصيغة المساء.',
     'adhkar.tapDone': 'انقر عند الانتهاء', 'adhkar.tapN': 'كرّر {n} مرات', 'adhkar.tapN.other': 'كرّر {n} مرة', 'adhkar.tapNext': 'انقر الدائرة أو ← للتالي',
-    'adhkar.accept': 'تقبّل الله منك.', 'adhkar.done': 'أتممتَ أذكار الصباح والمساء.',
+    'adhkar.accept': 'تقبّل الله منك.', 'adhkar.done.morning': 'أتممتَ أذكار الصباح.', 'adhkar.done.evening': 'أتممتَ أذكار المساء.',
     'adhkar.again': 'ابدأ من جديد',
 
     'duas.title': 'الأدعية', 'duas.subtitle': 'أدعية لأوقات اليوم.',

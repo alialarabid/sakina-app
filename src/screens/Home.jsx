@@ -5,10 +5,10 @@ import { useT } from '../lib/i18n.js'
 import { daypart, adhkarMood, hijriDate, hijriDateAr, gregorianDate } from '../lib/time.js'
 
 // A calm, authentic dhikr to feature, rotating by day (from the verified set).
-function featured() {
+function featured(items) {
   const d = new Date()
   const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000)
-  return adhkar.items[day % adhkar.items.length]
+  return items[day % items.length]
 }
 
 export default function Home({ go }) {
@@ -16,7 +16,7 @@ export default function Home({ go }) {
   const { t, lang } = useT()
   const showTranslation = settings.display === 'full'
   const mood = adhkarMood()
-  const feat = featured()
+  const feat = featured(adhkar[mood])
 
   return (
     <>
@@ -41,10 +41,10 @@ export default function Home({ go }) {
 
       <PrayerTimes />
 
-      <button className="primary-card" onClick={() => go('adhkar')}>
+      <button className="primary-card" onClick={() => go('adhkar', mood)}>
         <div>
           <div className="pc-label">{mood === 'morning' ? t('home.morning') : t('home.evening')}</div>
-          <div className="pc-sub">{t('home.adhkarSub', { n: adhkar.items.length })}</div>
+          <div className="pc-sub">{t('home.adhkarSub', { n: adhkar[mood].length })}</div>
         </div>
         <Arrow />
       </button>
