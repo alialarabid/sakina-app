@@ -12,6 +12,7 @@ const PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
 // keep coming for a week even if the app isn't opened (5 x 7 = 35 alarms).
 const DAYS_AHEAD = 7
 const SMALL_ICON = 'ic_stat_sakina'
+const SOUND = 'default' // iOS stays silent unless a sound is named
 
 const tr = (lang, key, vars) => {
   let s = STRINGS[lang]?.[key] ?? STRINGS.en[key] ?? key
@@ -40,6 +41,7 @@ export async function sendTest(lang) {
         title: tr(lang, 'notif.testTitle'),
         body: tr(lang, 'notif.test'),
         smallIcon: SMALL_ICON,
+        sound: SOUND,
         schedule: { at: new Date(Date.now() + 4000) },
       }],
     })
@@ -115,6 +117,7 @@ async function doReschedule(settings) {
               title: name,
               body: tr(lang, 'notif.prayer', { p: name }),
               smallIcon: SMALL_ICON,
+              sound: SOUND,
               schedule: { at, allowWhileIdle: true },
             })
           }
