@@ -4,7 +4,7 @@ import { useT } from '../lib/i18n.js'
 // One unit of remembrance: Arabic (always), optional English, source, and an
 // optional tap-to-count repeat pill. Text is never altered here.
 export default function DhikrCard({ item, showTranslation, counter }) {
-  const { t, num } = useT()
+  const { t, num, lang } = useT()
   const done = counter && counter.count >= item.repeat
 
   return (
@@ -15,8 +15,10 @@ export default function DhikrCard({ item, showTranslation, counter }) {
         <p className="translation">{item.translation}</p>
       )}
 
+      {item.note && <p className="note">{item.note[lang]}</p>}
+
       <div className="meta">
-        <span className="ref">{t('ref.hisn')}</span>
+        <span className="ref">{item.ref?.[lang] ?? t('ref.hisn')}</span>
 
         <div className="meta-actions">
           <ShareButton item={item} />

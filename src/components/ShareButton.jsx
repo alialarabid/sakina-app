@@ -12,7 +12,8 @@ export default function ShareButton({ item }) {
     const text =
       `${item.arabic}\n\n` +
       (lang === 'en' && item.translation ? `${item.translation}\n\n` : '') +
-      `— ${t('ref.hisn')}\n${t('share.via')} · https://sakina-app-mu.vercel.app`
+      (item.note ? `${item.note[lang]}\n` : '') +
+      `— ${item.ref?.[lang] ?? t('ref.hisn')}\n${t('share.via')} · https://sakina-app-mu.vercel.app`
 
     if (navigator.share) {
       try {

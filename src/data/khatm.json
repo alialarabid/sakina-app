@@ -1,0 +1,35 @@
+{
+  "id": "khatm",
+  "title": "Completing the Quran",
+  "titleAr": "دعاء ختم القرآن",
+  "items": [
+    {
+      "id": "khatm-1",
+      "arabic": "سُبْحَانَكَ اللهم وَبِحَمْدِكَ، لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+      "translation": "Glory and praise be to you, O Allah, there is no god worthy of worship except You, I seek Your forgiveness and I repent to You",
+      "repeat": 1,
+      "ref": {
+        "en": "an-Nasaʼi, as-Sunan al-Kubra 10067 · via islamqa.info 313001",
+        "ar": "النسائي، السنن الكبرى ١٠٠٦٧ · عبر islamqa.info 313001"
+      },
+      "note": {
+        "en": "Authentic hadith (al-Albani). The Prophet ﷺ said this after any recitation of the Quran, not only on completing it.",
+        "ar": "حديث صحيح (الألباني). كان النبي ﷺ يقوله بعد أي تلاوة للقرآن، لا عند الختم خاصة."
+      }
+    },
+    {
+      "id": "khatm-2",
+      "arabic": "اللَّهُمَّ ارْحَمْنِي بالقرآن، وَاجْعَلهُ لِي إِمَاماً وَنُوراً، وَهُدًى وَرَحْمَة. اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ، وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ. وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ، وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ العَالَمِين.",
+      "translation": "",
+      "repeat": 1,
+      "ref": {
+        "en": "al-Ghazali, Ihya ʻUlum ad-Din · via islamweb.net 449260",
+        "ar": "الغزالي، إحياء علوم الدين · عبر islamweb.net 449260"
+      },
+      "note": {
+        "en": "The well-known khatm duʼa. Not proven from the Prophet ﷺ: its chain is weak (al-ʻIraqi). Scholars say it is fine to make this duʼa.",
+        "ar": "دعاء الختم المشهور. لم يثبت عن النبي ﷺ، فإسناده ضعيف (معضل) كما ذكر العراقي. ولا بأس بالدعاء به عند أهل العلم."
+      }
+    }
+  ]
+}

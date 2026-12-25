@@ -43,7 +43,7 @@
 
 /* RTL: flip directional arrows for the Arabic interface */
 [dir='rtl'] .primary-card svg,
-[dir='rtl'] .back svg { transform: scaleX(-1); }
+[dir='rtl'] .back svg { rotate: 180deg; }
 [dir='rtl'] .nav-btn svg { rotate: 180deg; }
 /* Letter-spacing pulls joined Arabic letters apart. */
 [dir='rtl'] * { letter-spacing: 0 !important; }
@@ -89,6 +89,7 @@
   color: #fff; box-shadow: var(--shadow-lg);
   transition: transform 0.2s var(--ease);
 }
+.primary-card--quiet { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); box-shadow: var(--shadow); }
 .primary-card:active { transform: scale(0.985); }
 .pc-label { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
 .pc-sub { margin-top: 3px; font-size: 13px; opacity: 0.82; }
@@ -195,6 +196,8 @@
 }
 .reader-title { font-family: var(--font-display); font-size: 18px; }
 .reader-pos { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.reader-head .back { padding: 0; color: var(--ink); }
+.reader-note { margin: 10px auto 0; max-width: 30em; color: var(--ink-3); font-size: 12.5px; }
 .reader-bar { height: 4px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .reader-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s var(--ease); }
 
@@ -259,6 +262,7 @@
 .card + .card { margin-top: 14px; }
 .card .ar { font-size: calc(25px * var(--ar-scale)); margin: 0; }
 .card .translation { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.65; }
+.card .note { margin: 14px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 .card .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); }
 .card .ref { font-size: 12.5px; color: var(--ink-3); }
 .meta-actions { display: flex; align-items: center; gap: 10px; }
@@ -312,6 +316,10 @@
 .setting:last-of-type { border-bottom: none; }
 .setting .s-label { font-size: 15.5px; font-weight: 600; }
 .setting .s-sub { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+
+.daily-time { margin-top: 8px; max-width: none; }
+.daily-prompt { margin-top: 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.daily-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 
 .note { margin-top: 22px; padding: 16px 18px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
 .note strong { color: var(--ink); }

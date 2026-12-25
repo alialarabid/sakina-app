@@ -7,7 +7,7 @@ import Settings from './screens/Settings.jsx'
 import { daypart } from './lib/time.js'
 import { useSettings } from './lib/settings.jsx'
 import { useT } from './lib/i18n.js'
-import { reschedule, isNative } from './lib/notifications.js'
+import { reschedule, isNative, openOnTap } from './lib/notifications.js'
 import { movedFrom } from './lib/prayer.js'
 import { syncPrayer, refreshTasbih } from './lib/widgets.js'
 import { checkForUpdate } from './lib/liveUpdate.js'
@@ -29,6 +29,8 @@ function initialTab() {
 
 export default function App() {
   const [tab, setTab] = useState(initialTab)
+  const [arg, setArg] = useState(null) // e.g. which adhkar set to open
+  const [visit, setVisit] = useState(0) // tapping the open tab again returns to its first page
   const { settings, update } = useSettings()
   const { t } = useT()
   const Active = TABS.find((x) => x.id === tab).Screen
@@ -47,7 +49,8 @@ export default function App() {
     reschedule(settings)
   }, [
     settings.remindPrayers,
-    settings.remindDhikr,
+    settings.remindDaily,
+    settings.dailyTimes,
     settings.coords,
     settings.calcMethod,
     settings.madhhab,
@@ -91,12 +94,14 @@ export default function App() {
   }, [])
 
   // Let any screen request a tab change (e.g. Home quick links).
-  const go = (id) => setTab(id)
+  const go = (id, a = null) => { setArg(a); setTab(id); setVisit((v) => v + 1) }
+
+  useEffect(() => openOnTap(go), [])
 
   return (
     <div className="app">
-      <main className="app-main" key={tab}>
-        <Active go={go} />
+      <main className="app-main" key={tab + visit}>
+        <Active go={go} arg={arg} />
       </main>
 
       <nav className="tabbar" aria-label={t('app.name')}>
@@ -107,7 +112,7 @@ export default function App() {
             <button
               key={item.id}
               className={'tab' + (active ? ' tab--active' : '')}
-              onClick={() => setTab(item.id)}
+              onClick={() => go(item.id)}
               aria-current={active ? 'page' : undefined}
             >
               <Icon />

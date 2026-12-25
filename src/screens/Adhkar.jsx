@@ -4,12 +4,40 @@ import CounterRing from '../components/CounterRing.jsx'
 import ShareButton from '../components/ShareButton.jsx'
 import { useSettings } from '../lib/settings.jsx'
 import { useT } from '../lib/i18n.js'
+import { adhkarMood } from '../lib/time.js'
 
-export default function Adhkar() {
+export default function Adhkar({ arg }) {
+  const { t } = useT()
+  const [set, setSet] = useState(arg) // 'morning' | 'evening' | null = choose
+  const now = adhkarMood()
+
+  if (set) return <Reader set={set} onBack={() => setSet(null)} />
+
+  return (
+    <>
+      <header className="screen-head">
+        <h1>{t('tab.adhkar')}</h1>
+        <p>{t('adhkar.choose')}</p>
+      </header>
+      {['morning', 'evening'].map((s) => (
+        <button key={s} className={'primary-card' + (s === now ? '' : ' primary-card--quiet')} onClick={() => setSet(s)}>
+          <div>
+            <div className="pc-label">{t('home.' + s)}</div>
+            <div className="pc-sub">{t('home.adhkarSub', { n: data[s].length })}</div>
+          </div>
+          <Chevron dir="right" />
+        </button>
+      ))}
+      <p className="app-foot">{t('ref.source')}</p>
+    </>
+  )
+}
+
+function Reader({ set, onBack }) {
   const { settings } = useSettings()
   const { t, num } = useT()
   const showTranslation = settings.display === 'full'
-  const items = data.items
+  const items = data[set]
   const total = items.length
 
   const [i, setI] = useState(0)
@@ -44,10 +72,11 @@ export default function Adhkar() {
         <div className="bloom" />
         <p className="ar complete-ar">تَقَبَّلَ اللّٰهُ</p>
         <p className="complete-en">{t('adhkar.accept')}</p>
-        <p className="complete-note">{t('adhkar.done')}</p>
+        <p className="complete-note">{t('adhkar.done.' + set)}</p>
         <button className="btn-primary" onClick={() => { setFinished(false); setI(0); setCounts({}) }}>
           {t('adhkar.again')}
         </button>
+        <button className="back" onClick={onBack}>{t('adhkar.other')}</button>
       </div>
     )
   }
@@ -55,7 +84,9 @@ export default function Adhkar() {
   return (
     <div className="reader" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="reader-head">
-        <span className="reader-title">{t('adhkar.title')}</span>
+        <button className="back reader-title" onClick={onBack}>
+          <Chevron dir="left" /> {t('home.' + set)}
+        </button>
         <span className="reader-pos">{num(i + 1)} / {num(total)}</span>
       </header>
       <div className="reader-bar"><span style={{ width: `${((i + 1) / total) * 100}%` }} /></div>
@@ -63,6 +94,7 @@ export default function Adhkar() {
       <div className="reader-body" key={cur.id}>
         <p className="ar reader-ar" style={{ fontSize: `calc(27px * var(--ar-scale))` }}>{cur.arabic}</p>
         {showTranslation && cur.translation && <p className="reader-tr">{cur.translation}</p>}
+        {showTranslation && cur.enMorning && set === 'evening' && <p className="reader-note">{t('adhkar.enMorning')}</p>}
         <div className="reader-meta">
           <span className="reader-ref">{t('ref.hisn')}</span>
           <ShareButton item={cur} />
