@@ -3,12 +3,14 @@ import { useSettings } from '../lib/settings.jsx'
 import { useT } from '../lib/i18n.js'
 import { CALC_METHODS, autoMethod, locate } from '../lib/prayer.js'
 import { isNative, sendTest, askExact, ensurePermission } from '../lib/notifications.js'
+import { DAILY, DAILY_DEFAULTS } from '../lib/daily.js'
 
 export default function Settings() {
   const { settings, update } = useSettings()
   const { t, lang, num } = useT()
   const [locStatus, setLocStatus] = useState('idle')
   const [tested, setTested] = useState(false)
+  const [blocked, setBlocked] = useState(false)
 
   const useMyLocation = async () => {
     setLocStatus('locating')
@@ -24,6 +26,15 @@ export default function Settings() {
   const turnOnPrayerReminders = async () => {
     if (isNative() && (await ensurePermission())) await askExact()
     update({ remindPrayers: true })
+  }
+
+  // On the web the choice is saved, but only the installed app can notify.
+  const turnOnDaily = async () => {
+    const ok = !isNative() || (await ensurePermission())
+    setBlocked(!ok)
+    if (!ok) return
+    const allOff = Object.values(settings.dailyTimes).every((v) => !v)
+    update({ remindDaily: true, dailyAsked: true, ...(allOff && { dailyTimes: DAILY_DEFAULTS }) })
   }
 
   const fireTest = async () => {
@@ -143,14 +154,34 @@ export default function Settings() {
 
       <div className="setting">
         <div>
-          <div className="s-label">{t('set.remDhikr')}</div>
-          <div className="s-sub">{t('set.remDhikrSub')}</div>
+          <div className="s-label">{t('daily.title')}</div>
+          <div className="s-sub">{blocked ? t('daily.blocked') : t('daily.sub')}</div>
         </div>
         <div className="segment">
-          <button className={settings.remindDhikr ? 'on' : ''} onClick={() => update({ remindDhikr: true })}>{t('set.on')}</button>
-          <button className={!settings.remindDhikr ? 'on' : ''} onClick={() => update({ remindDhikr: false })}>{t('set.off')}</button>
+          <button className={settings.remindDaily ? 'on' : ''} onClick={turnOnDaily}>{t('set.on')}</button>
+          <button className={!settings.remindDaily ? 'on' : ''} onClick={() => update({ remindDaily: false, dailyAsked: true })}>{t('set.off')}</button>
         </div>
       </div>
+
+      {settings.remindDaily && Object.keys(DAILY).map((k) => {
+        const time = settings.dailyTimes[k]
+        const setTime = (v) => update({ dailyTimes: { ...settings.dailyTimes, [k]: v } })
+        return (
+          <div className="setting" key={k}>
+            <div>
+              <div className="s-label">{t('daily.' + k)}</div>
+              {time && (
+                <input className="select daily-time" type="time" dir="ltr" value={time} aria-label={t('daily.' + k)}
+                  onChange={(e) => e.target.value && setTime(e.target.value)} />
+              )}
+            </div>
+            <div className="segment">
+              <button className={time ? 'on' : ''} onClick={() => !time && setTime(DAILY[k].time)}>{t('set.on')}</button>
+              <button className={!time ? 'on' : ''} onClick={() => setTime(null)}>{t('set.off')}</button>
+            </div>
+          </div>
+        )
+      })}
 
       {isNative() && (
         <div className="setting">

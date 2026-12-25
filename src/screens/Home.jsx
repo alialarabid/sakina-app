@@ -1,4 +1,5 @@
 import adhkar from '../data/adhkar.json'
+import DailyPrompt from '../components/DailyPrompt.jsx'
 import PrayerTimes from '../components/PrayerTimes.jsx'
 import { useSettings } from '../lib/settings.jsx'
 import { useT } from '../lib/i18n.js'
@@ -39,6 +40,7 @@ export default function Home({ go }) {
         <p className="hero-greg">{gregorianDate(new Date(), lang)}</p>
       </section>
 
+      <DailyPrompt />
       <PrayerTimes />
 
       <button className="primary-card" onClick={() => go('adhkar', mood)}>

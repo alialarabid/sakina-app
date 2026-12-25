@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { load, save } from './storage.js'
+import { DAILY_DEFAULTS } from './daily.js'
 
 const SettingsContext = createContext(null)
 
@@ -10,6 +11,12 @@ function loadSettings() {
   if (!saved.v && saved.calcMethod === 'UmmAlQura') delete saved.calcMethod
   // v3: the Arabic interface hides the English translation unless turned on.
   if (!(saved.v >= 3) && saved.uiLang === 'ar') saved.display = 'arabic'
+  // The old 8pm dhikr nudge became one of four: keep only that one on, at 8pm.
+  if (saved.remindDhikr) {
+    saved.remindDaily = true
+    saved.dailyTimes = { morning: null, quran: null, evening: null, sleep: '20:00' }
+  }
+  delete saved.remindDhikr
   return { ...DEFAULTS, ...saved, v: DEFAULTS.v }
 }
 
@@ -26,7 +33,9 @@ const DEFAULTS = {
   madhhab: 'shafi',  // 'shafi' | 'hanafi' (Asr calculation)
   // Reminders (fire only in the installed native app)
   remindPrayers: false,
-  remindDhikr: false,
+  remindDaily: false,
+  dailyTimes: DAILY_DEFAULTS, // 'HH:MM', or null = that one is off
+  dailyAsked: false, // Home offers the daily reminders once
 }
 
 function resolveTheme(theme) {

@@ -2,6 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { computeTimes } from './prayer.js'
 import { STRINGS } from './i18n.js'
+import { dailyNotifications } from './daily.js'
 
 export const isNative = () => Capacitor.isNativePlatform()
 
@@ -17,7 +18,15 @@ const tr = (lang, key, vars) => {
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v)
   return s
 }
-const DHIKR_ID = 900
+
+// Tapping a daily reminder opens its page, also when the app was closed.
+export function openOnTap(go) {
+  if (!isNative()) return () => {}
+  const sub = LocalNotifications.addListener('localNotificationActionPerformed', ({ actionId, notification }) => {
+    if (actionId === 'tap' && notification.extra?.open) go(...notification.extra.open)
+  })
+  return () => { sub.then((h) => h.remove()) }
+}
 
 // Fire a sample notification ~4s out so the user can confirm reminders work
 // without waiting for a prayer time. Returns true if scheduled.
@@ -84,9 +93,9 @@ async function doReschedule(settings) {
       })
     }
 
-    const { coords, calcMethod, madhhab, remindPrayers, remindDhikr } = settings
+    const { coords, calcMethod, madhhab, remindPrayers, remindDaily } = settings
     const lang = settings.uiLang === 'ar' ? 'ar' : 'en'
-    if (!remindPrayers && !remindDhikr) return
+    if (!remindPrayers && !remindDaily) return
     if (!(await ensurePermission())) return
 
     const out = []
@@ -113,16 +122,7 @@ async function doReschedule(settings) {
       }
     }
 
-    if (remindDhikr) {
-      // A gentle daily nudge at 8pm local.
-      out.push({
-        id: DHIKR_ID,
-        title: tr(lang, 'notif.dhikrTitle'),
-        body: tr(lang, 'notif.dhikrBody'),
-        smallIcon: SMALL_ICON,
-        schedule: { on: { hour: 20, minute: 0 }, allowWhileIdle: true },
-      })
-    }
+    out.push(...dailyNotifications(settings, STRINGS[lang]))
 
     if (out.length) await LocalNotifications.schedule({ notifications: out })
   } catch (e) {

@@ -7,7 +7,7 @@ import Settings from './screens/Settings.jsx'
 import { daypart } from './lib/time.js'
 import { useSettings } from './lib/settings.jsx'
 import { useT } from './lib/i18n.js'
-import { reschedule, isNative } from './lib/notifications.js'
+import { reschedule, isNative, openOnTap } from './lib/notifications.js'
 import { movedFrom } from './lib/prayer.js'
 import { syncPrayer, refreshTasbih } from './lib/widgets.js'
 import { checkForUpdate } from './lib/liveUpdate.js'
@@ -49,7 +49,8 @@ export default function App() {
     reschedule(settings)
   }, [
     settings.remindPrayers,
-    settings.remindDhikr,
+    settings.remindDaily,
+    settings.dailyTimes,
     settings.coords,
     settings.calcMethod,
     settings.madhhab,
@@ -94,6 +95,8 @@ export default function App() {
 
   // Let any screen request a tab change (e.g. Home quick links).
   const go = (id, a = null) => { setArg(a); setTab(id); setVisit((v) => v + 1) }
+
+  useEffect(() => openOnTap(go), [])
 
   return (
     <div className="app">

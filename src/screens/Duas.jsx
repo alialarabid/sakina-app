@@ -8,11 +8,11 @@ import { useT } from '../lib/i18n.js'
 const [istikhara, ...rest] = data.categories
 const categories = [istikhara, khatm, ...rest]
 
-export default function Duas() {
+export default function Duas({ arg }) {
   const { settings } = useSettings()
   const { t, lang } = useT()
   const showTranslation = settings.display === 'full'
-  const [openId, setOpenId] = useState(null)
+  const [openId, setOpenId] = useState(arg) // category id, or null = the list
 
   const category = categories.find((c) => c.id === openId)
   const countLabel = (n) => t(n > 1 ? 'duas.countP' : 'duas.count', { n })
